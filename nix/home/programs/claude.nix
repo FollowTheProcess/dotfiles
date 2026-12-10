@@ -58,13 +58,26 @@
         disableClaudeAiConnectors = false;
         sandbox = {
           enabled = true;
-          autoAllowBashIfSandbox = false;
+          autoAllowBashIfSandboxed = false;
           allowUnsandboxedCommands = false;
           # Go binaries on macos take their TLS roots from the keychain
           # via com.apple.trustd.agent, which the sandbox blocks.
           enableWeakerNetworkIsolation = true;
           # Things like Go httptest need to bind local ports, it's fine
           network.allowLocalBinding = true;
+          # Package manager caches are outside of the sandbox, but still
+          # need to be accessible
+          filesystem.allowWrite = [
+            "${config.home.homeDirectory}/.cache/uv"
+            "${config.home.homeDirectory}/.local/share/uv"
+            "${config.home.homeDirectory}/.local/bin"
+            "${config.home.homeDirectory}/go"
+            "${config.home.homeDirectory}/Library/Caches/go-build"
+            "${config.home.homeDirectory}/.cargo"
+          ];
+          filesystem.denyWrite = [
+            "${config.home.homeDirectory}/.cargo/credentials.toml"
+          ];
         };
         permissions = {
           defaultMode = "manual";
