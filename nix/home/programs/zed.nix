@@ -207,6 +207,7 @@
         ];
         userSettings = {
           cli_default_open_behavior = "new_window";
+          restore_on_startup = "none";
           collaboration_panel = {
             dock = "left";
           };
