@@ -43,6 +43,7 @@
         "rex-app"
         "slack"
         "spotify"
+        "tailscale"
         "theboredteam/boring-notch/boring-notch"
         "zen"
       ];
