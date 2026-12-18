@@ -84,6 +84,7 @@
           "html"
           "http"
           "just"
+          "lua"
           "make"
           "nix"
           "sql"
