@@ -40,6 +40,7 @@
         "logi-options+"
         "obsidian"
         "raycast"
+        "rex-app"
         "slack"
         "spotify"
         "theboredteam/boring-notch/boring-notch"
