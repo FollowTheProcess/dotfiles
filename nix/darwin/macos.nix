@@ -62,6 +62,7 @@
             "/Applications/Obsidian.app"
             "/Applications/Things3.app"
             "${homeDir}/Applications/Home Manager Apps/Ghostty.app"
+            "/Applications/Rex.app"
             "${pkgs.zed-editor}/Applications/Zed.app"
             "/System/Applications/System Settings.app"
           ];
