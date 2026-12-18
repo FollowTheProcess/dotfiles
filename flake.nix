@@ -14,6 +14,14 @@
       url = "github:vkhitrin/kubecolor-catppuccin";
       flake = false;
     };
+    dash0-cli = {
+      url = "github:dash0hq/dash0-cli";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    dash0-nur = {
+      url = "github:dash0hq/nur";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     fenix = {
       url = "github:nix-community/fenix";
       inputs.nixpkgs.follows = "nixpkgs";
