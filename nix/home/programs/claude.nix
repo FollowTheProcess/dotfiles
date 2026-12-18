@@ -69,11 +69,17 @@
           # need to be accessible
           filesystem.allowWrite = [
             "${config.home.homeDirectory}/.cache/uv"
+            "${config.home.homeDirectory}/.cache/gh"
             "${config.home.homeDirectory}/.local/share/uv"
             "${config.home.homeDirectory}/.local/bin"
             "${config.home.homeDirectory}/go"
             "${config.home.homeDirectory}/Library/Caches/go-build"
             "${config.home.homeDirectory}/.cargo"
+            "${config.home.homeDirectory}/Library/Caches/golangci-lint"
+          ];
+          filesystem.allowRead = [
+            # gh reads this to authenticate
+            "${config.home.homeDirectory}/.config/gh/hosts.yml"
           ];
           filesystem.denyWrite = [
             "${config.home.homeDirectory}/.cargo/credentials.toml"
@@ -193,7 +199,6 @@
             "Read(~/.aws/**)"
             "Read(~/.gnupg/**)"
             "Read(~/.config/gcloud/**)"
-            "Read(~/.config/gh/hosts.yml)"
             "Read(~/.config/op/**)"
             "Read(~/.docker/config.json)"
             "Read(~/.kube/**)"
